@@ -14,6 +14,12 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    # Read-back verification: the written line must match ENTRY exactly
+    # and stay inside the competition's 1-280 char gate.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    assert written == ENTRY, "entry.txt does not match ENTRY"
+    assert 1 <= len(written) <= 280, "entry outside 1-280 char gate"
     print(ENTRY)
 
 
